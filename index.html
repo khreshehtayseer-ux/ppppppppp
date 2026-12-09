@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الامتحان النهائي - اللغة الإنجليزية الوظيفي | مدرسة الحسينية الثانوية للبنين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f5c4c;
+      --primary-dark: #093d32;
+      --primary-light: #e6f4f1;
+      --accent: #d97706;
+      --bg: #f3f7f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, select, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .official-header {
+      background: linear-gradient(135deg, #eef9f6 0%, #ffffff 100%);
+      border: 2px solid var(--primary);
+      border-top: 8px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(15, 92, 76, 0.08);
+      text-align: center;
+    }
+
+    .official-header h1 {
+      color: var(--primary);
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .official-header h2 {
+      color: #0f172a;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    .meta-table td {
+      border: 1px solid #94a3b8;
+      padding: 10px 12px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .meta-table span.val {
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 650px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .meta-table td { display: block; width: 100%; text-align: right; }
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 92, 76, 0.15);
+    }
+
+    .rules-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-right: 5px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 0.92rem;
+    }
+
+    .rules-box h4 {
+      color: #92400e;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .rules-box ul {
+      padding-right: 20px;
+      color: #78350f;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+      font-size: 1.1rem;
+      padding: 14px;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover { background: var(--primary-light); }
+
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+
+    .sticky-tracker {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--primary);
+      padding: 10px 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .tracker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .badge-info {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--primary);
+    }
+
+    .badge-warn {
+      background: var(--danger-bg);
+      color: var(--danger);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid #fca5a5;
+    }
+
+    .circles-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .q-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1.5px solid #94a3b8;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .q-dot.answered {
+      background: var(--success);
+      border-color: #15803d;
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(22, 163, 74, 0.35);
+      transform: scale(1.05);
+    }
+
+    .question-card {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      transition: 0.2s;
+    }
+
+    .question-card.answered-card {
+      border-right: 6px solid var(--success);
+      background: #fcfffd;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .q-num-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 650px) {
+      .options-list { grid-template-columns: 1fr; }
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    .option-item:hover {
+      border-color: var(--primary);
+      background: #f0fdf9;
+    }
+
+    .option-item.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      font-weight: 600;
+      color: var(--primary-dark);
+      box-shadow: 0 0 0 2px rgba(15, 92, 76, 0.2);
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 16px auto;
+    }
+
+    .score-circle .big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-circle .sub {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    .results-table th, .results-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .results-table th {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .results-table tr:nth-child(even) { background: #f8fafc; }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      border-top: 6px solid var(--danger);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- الترويسة الرسمية أعلى الصفحة -->
+  <div class="official-header">
+    <h1>مدرسة الحسينية الثانوية للبنين</h1>
+    <h2>الامتحان النهائي لمبحث اللغة الإنجليزية الوظيفي - الصف الأول الثانوي</h2>
+    <table class="meta-table">
+      <tr>
+        <td>المعلم: <span class="val">محمد تيسير الخرشة</span></td>
+        <td>العلامة العظمى: <span class="val">30 علامة (علامة لكل سؤال)</span></td>
+        <td>عدد الأسئلة: <span class="val">30 جملة</span></td>
+      </tr>
+      <tr id="headerStudentRow" class="hidden">
+        <td colspan="2">اسم الطالب الثلاثي: <span class="val" id="hdrName">-</span></td>
+        <td>الشعبة: <span class="val" id="hdrSection">-</span></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 1. الشاشة الترحيبية -->
+  <div id="welcomeScreen" class="card">
+    <h3 style="color: var(--primary); margin-bottom: 6px;">بيانات الطالب وتعليمات الدخول</h3>
+    <p style="color: var(--muted); font-size: 0.92rem;">يرجى كتابة اسمك الثلاثي وشعبتك بدقة قبل البدء بالامتحان.</p>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="studentName">اسم الطالب الثلاثي (إجباري):</label>
+        <input type="text" id="studentName" placeholder="مثال: أحمد محمد محمود الخرشة" />
+      </div>
+      <div class="form-group">
+        <label for="studentSection">الشعبة (إجباري):</label>
+        <input type="text" id="studentSection" placeholder="مثال: أ / ب / ج" />
+      </div>
+    </div>
+
+    <div class="rules-box">
+      <h4>تنبيهات هامة ونظام منع الغش:</h4>
+      <ul>
+        <li>يتكون الامتحان من <strong>30 جملة</strong> اختيار من متعدد بواقع <strong>علامة واحدة</strong> لكل جملة (المجموع 30 علامة).</li>
+        <li>الأسئلة والخيارات مرتبة <strong>عشوائياً</strong> وتختلف من طالب لآخر.</li>
+        <li><strong>منع الغش:</strong> يُمنع مغادرة صفحة الامتحان أو فتح تبويب آخر أو نسخ النصوص؛ عند تكرار المخالفة <strong>3 مرات</strong> سيتم إرسال الامتحان تلقائياً.</li>
+        <li>تظهر علامتك فور الضغط على زر <strong>إرسال الامتحان</strong>.</li>
+      </ul>
+    </div>
+
+    <button class="btn btn-primary" onclick="startExam()">ابدأ الامتحان الآن</button>
+
+    <div style="margin-top: 16px; text-align: center; border-top: 1px dashed #cbd5e1; padding-top: 12px;">
+      <button class="btn btn-outline" style="font-size: 0.85rem; padding: 7px 14px;" onclick="openTeacherLogin()">
+        بوابة المعلم (النتائج وروابط المشاركة)
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. شاشة الامتحان -->
+  <div id="examScreen" class="hidden">
+    <div class="sticky-tracker">
+      <div class="tracker-top">
+        <span class="badge-info">الأسئلة المجابة: <span id="answeredCount">0</span> / 30</span>
+        <span class="badge-warn">مخالفات الخروج: <span id="cheatCount">0</span> / 3</span>
+      </div>
+      <div class="circles-grid" id="progressCircles"></div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="card" style="text-align: center;">
+      <p style="margin-bottom: 12px; font-weight: 700; color: var(--muted);">تأكد من أن جميع المربعات في الأعلى مظللة باللون الأخضر قبل الإرسال.</p>
+      <button class="btn btn-primary" onclick="confirmSubmit()">إرسال الامتحان وعرض النتيجة</button>
+    </div>
+  </div>
+
+  <!-- 3. شاشة النتيجة -->
+  <div id="resultScreen" class="card hidden" style="text-align: center;">
+    <h2 style="color: var(--primary); font-weight: 800;">تم تسليم الامتحان بنجاح</h2>
+    <p id="resStudentInfo" style="font-weight: 700; margin-top: 6px;"></p>
+
+    <div class="score-circle">
+      <span class="big" id="finalScore">0</span>
+      <span class="sub">من 30 علامة</span>
+    </div>
+
+    <p id="resDetails" style="font-size: 1.05rem; font-weight: 700; margin-bottom: 8px;"></p>
+    <p id="syncStatus" style="font-size: 0.85rem; color: var(--primary); font-weight: 700; margin-bottom: 14px;"></p>
+    <div id="cheatReport" class="hidden" style="color: var(--danger); font-weight: 700; margin-bottom: 14px;"></div>
+
+    <button class="btn btn-outline" onclick="toggleReview()">مراجعة إجاباتي</button>
+    <div id="reviewContainer" class="hidden" style="text-align: left; margin-top: 20px;"></div>
+  </div>
+
+  <!-- 4. لوحة تحكم المعلم -->
+  <div id="teacherScreen" class="card hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <h2 style="color: var(--primary);">لوحة نتائج اللغة الإنجليزية الوظيفي - المعلم: محمد تيسير الخرشة</h2>
+      <button class="btn btn-outline" onclick="backToStudent()">العودة لواجهة الطالب</button>
+    </div>
+
+    <div class="rules-box" style="margin-top: 14px;">
+      <h4>روابط المشاركة وإدارة النتائج:</h4>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+        <button class="btn btn-success" onclick="copyLink('student')">نسخ رابط الطلاب</button>
+        <button class="btn btn-outline" onclick="copyLink('teacher')">نسخ رابط المعلم المباشر</button>
+        <button class="btn btn-outline" onclick="renderTeacherTable()">تحديث النتائج الآن</button>
+        <button class="btn btn-outline" onclick="exportCSV()">تصدير Excel (CSV)</button>
+        <button class="btn btn-danger" onclick="clearAllResults()">مسح السجل السحابي</button>
+      </div>
+      <p id="copyMsg" style="color: var(--success); font-weight: 700; margin-top: 6px; font-size: 0.85rem;"></p>
+    </div>
+
+    <div style="overflow-x: auto;">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>اسم الطالب الثلاثي</th>
+            <th>الشعبة</th>
+            <th>العلامة (من 30)</th>
+            <th>تنبيهات الغش</th>
+            <th>وقت التسليم</th>
+          </tr>
+        </thead>
+        <tbody id="teacherTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تحذير منع الغش -->
+<div class="modal-overlay" id="cheatModal">
+  <div class="modal-box">
+    <h3 style="color: var(--danger); font-size: 1.3rem; margin-bottom: 8px;">تحذير أمني - منع الغش!</h3>
+    <p id="cheatModalText" style="font-weight: 600; margin-bottom: 16px;"></p>
+    <button class="btn btn-danger" onclick="closeCheatModal()">فهمت، العودة للامتحان</button>
+  </div>
+</div>
+
+<script>
+  const FIREBASE_DB_URL = "https://mk-mk-mk-6a82c-default-rtdb.firebaseio.com";
+  const RESULTS_NODE = `${FIREBASE_DB_URL}/functional_english_results.json`;
+  const TEACHER_PIN = "MK1978mk";
+  const LOCAL_KEY = "functional_english_final_results_kharsheh";
+
+  // بنك الأسئلة الـ 30 الكامل (اللغة الإنجليزية الوظيفي - الصف الأول الثانوي)
+  const QUESTIONS_BANK = [
+    { id: 1, section: "Part One: Reading Comprehension & Headings", q: "Which heading fits the opening paragraph that defines and introduces smart devices worn on the body?", opts: ["What is wearable technology?", "The exosuit", "The position of objects", "The working environment"], ans: 0 },
+    { id: 2, section: "Part One: Reading Comprehension & Headings", q: "Which heading fits the paragraph about a powered or mechanical suit worn to support workers' strength and movement?", opts: ["The exosuit", "The body", "The position of objects", "What is wearable technology?"], ans: 0 },
+    { id: 3, section: "Part One: Reading Comprehension & Headings", q: "Which heading fits the paragraph that tracks where tools, equipment, or items are located in the workplace?", opts: ["The position of objects", "The body", "The working environment", "The exosuit"], ans: 0 },
+    { id: 4, section: "Part One: Reading Comprehension & Headings", q: "Which heading fits the paragraph that tracks heart rate, fatigue, posture, and physical health signs of workers?", opts: ["The body", "The working environment", "The position of objects", "The exosuit"], ans: 0 },
+    { id: 5, section: "Part One: Reading Comprehension & Headings", q: "Which heading fits the paragraph about surrounding conditions such as temperature, noise, and air quality?", opts: ["The working environment", "The body", "The exosuit", "What is wearable technology?"], ans: 0 },
+    { id: 6, section: "Part One: Reading Comprehension & Headings", q: "Workplace safety is more important to employers than to employees. (According to the text, this statement is ...)", opts: ["False (F)", "True (T)", "No Answer (NA)", "Not mentioned in the text"], ans: 0 },
+    { id: 7, section: "Part One: Reading Comprehension & Headings", q: "Some wearables can help protect people from dangers in the workplace.", opts: ["True (T)", "False (F)", "No Answer (NA)", "Incorrect statement"], ans: 0 },
+    { id: 8, section: "Part One: Reading Comprehension & Headings", q: "Wearables are too expensive for most companies.", opts: ["No Answer (NA)", "True (T)", "False (F)", "Explicitly stated as True"], ans: 0 },
+
+    { id: 9, section: "Part Two: Grammar - Modals", q: "I'd like to come with you, but I ________ work until 6 pm today.", opts: ["have to", "can", "shouldn't", "mustn't"], ans: 0 },
+    { id: 10, section: "Part Two: Grammar - Modals", q: "You ________ walk in the vehicle zone in the warehouse.", opts: ["mustn't", "don't have to", "can", "have to"], ans: 0 },
+    { id: 11, section: "Part Two: Grammar - Modals", q: "I ________ wear PPE because I work in an office.", opts: ["don't have to", "mustn't", "must", "had to"], ans: 0 },
+    { id: 12, section: "Part Two: Grammar - Modals", q: "You ________ wear a high-visibility vest in the factory so that other people can see you.", opts: ["must", "mustn't", "shouldn't", "doesn't have to"], ans: 0 },
+    { id: 13, section: "Part Two: Grammar - Modals", q: "I ________ learn the right way to lift heavy objects on my first day at work.", opts: ["had to", "must", "shouldn't", "mustn't"], ans: 0 },
+    { id: 14, section: "Part Two: Grammar - Modals", q: "We don't have to, but we ________ wear steel-toed boots because they make us feel safer.", opts: ["should", "don't have to", "mustn't", "can't"], ans: 0 },
+
+    { id: 15, section: "Part Three: Workplace Vocabulary & Safety", q: "Companies have to do all they can to ________ even small accidents in the workplace.", opts: ["prevent", "protect", "warn", "follow"], ans: 0 },
+    { id: 16, section: "Part Three: Workplace Vocabulary & Safety", q: "I ask employees to ________ any possible hazards to me.", opts: ["report", "check", "protect", "ensure"], ans: 0 },
+    { id: 17, section: "Part Three: Workplace Vocabulary & Safety", q: "Equipment must be in good working order if we want to ________ our employees.", opts: ["protect", "prevent", "report", "follow"], ans: 0 },
+    { id: 18, section: "Part Three: Workplace Vocabulary & Safety", q: "If you notice smoke in the warehouse, you must ________ other employees.", opts: ["warn", "follow", "check", "protect"], ans: 0 },
+    { id: 19, section: "Part Three: Workplace Vocabulary & Safety", q: "Regular fire training is one way to ________ that everyone follows the rules.", opts: ["ensure", "check", "prevent", "warn"], ans: 0 },
+    { id: 20, section: "Part Three: Workplace Vocabulary & Safety", q: "It's my responsibility to make sure everyone ________ the rules.", opts: ["follows", "protects", "reports", "warns"], ans: 0 },
+    { id: 21, section: "Part Three: Workplace Vocabulary & Safety", q: "Adel ________ a co-worker in the vehicle zone with his forklift.", opts: ["hit", "slipped", "tripped", "lifted"], ans: 0 },
+    { id: 22, section: "Part Three: Workplace Vocabulary & Safety", q: "There was oil on the warehouse floor so Samer ________ and hurt his leg.", opts: ["slipped", "hit", "tripped", "lifted"], ans: 0 },
+    { id: 23, section: "Part Three: Workplace Vocabulary & Safety", q: "Noha cut her hand, but we couldn't find the ________ so we had to take her to the doctor.", opts: ["first-aid kit", "fire extinguisher", "forklift", "pallet"], ans: 0 },
+    { id: 24, section: "Part Three: Workplace Vocabulary & Safety", q: "Khalil ________ over a pallet because he was watching a video on his phone.", opts: ["tripped", "slipped", "hit", "lifted"], ans: 0 },
+    { id: 25, section: "Part Three: Workplace Vocabulary & Safety", q: "When Imad was cleaning aisle four, he ________ some heavy boxes and hurt his back.", opts: ["lifted", "tripped", "slipped", "hit"], ans: 0 },
+    { id: 26, section: "Part Three: Workplace Vocabulary & Safety", q: "A fire started in the warehouse, but we put it out quickly with a ________.", opts: ["fire extinguisher", "first-aid kit", "forklift", "pallet"], ans: 0 },
+    { id: 27, section: "Part Three: Workplace Vocabulary & Safety", q: "You ________ be a tester of our new PPE with wearable technology if you want to.", opts: ["must", "can", "shouldn't", "don't have to"], ans: 0 },
+    { id: 28, section: "Part Three: Workplace Vocabulary & Safety", q: "Please tell Amer that he ________ have a one-hour lunch break. That's against the rules!", opts: ["shouldn't", "can't", "have to", "must"], ans: 0 },
+    { id: 29, section: "Part Three: Workplace Vocabulary & Safety", q: "You ________ report any workplace hazards you notice.", opts: ["must", "can't", "shouldn't", "don't have to"], ans: 0 },
+    { id: 30, section: "Part Three: Workplace Vocabulary & Safety", q: "You ________ leave rubbish on the warehouse floor.", opts: ["mustn't", "don't have to", "should", "had to"], ans: 0 }
+  ];
+
+  let examQuestions = [];
+  let userAnswers = {};
+  let examActive = false;
+  let cheatStrikes = 0;
+  let currentStudent = { name: "", section: "" };
+  let cachedResults = [];
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("teacher") === "1") {
+      openTeacherLogin();
+    }
+  });
+
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function startExam() {
+    const name = document.getElementById("studentName").value.trim();
+    const section = document.getElementById("studentSection").value.trim();
+
+    if (name.split(/\s+/).length < 2) {
+      alert("يرجى إدخال اسم الطالب الثلاثي كاملاً.");
+      return;
+    }
+    if (!section) {
+      alert("يرجى إدخال الشعبة.");
+      return;
+    }
+
+    currentStudent = { name, section };
+    document.getElementById("hdrName").textContent = name;
+    document.getElementById("hdrSection").textContent = section;
+    document.getElementById("headerStudentRow").classList.remove("hidden");
+
+    examQuestions = shuffleArray(QUESTIONS_BANK).map((item, idx) => {
+      const indexedOpts = item.opts.map((text, i) => ({
+        text,
+        isCorrect: i === item.ans
+      }));
+      return {
+        displayNum: idx + 1,
+        origId: item.id,
+        section: item.section,
+        q: item.q,
+        options: shuffleArray(indexedOpts)
+      };
+    });
+
+    userAnswers = {};
+    cheatStrikes = 0;
+    examActive = true;
+
+    renderExam();
+    document.getElementById("welcomeScreen").classList.add("hidden");
+    document.getElementById("examScreen").classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderExam() {
+    const circlesDiv = document.getElementById("progressCircles");
+    const qContainer = document.getElementById("questionsContainer");
+    circlesDiv.innerHTML = "";
+    qContainer.innerHTML = "";
+
+    const letters = ["A", "B", "C", "D"];
+
+    examQuestions.forEach((qObj, qIndex) => {
+      const dot = document.createElement("div");
+      dot.className = "q-dot";
+      dot.id = `dot-${qIndex}`;
+      dot.textContent = qObj.displayNum;
+      dot.onclick = () => {
+        document.getElementById(`qcard-${qIndex}`).scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      circlesDiv.appendChild(dot);
+
+      const card = document.createElement("div");
+      card.className = "question-card ltr";
+      card.id = `qcard-${qIndex}`;
+
+      let optionsHTML = qObj.options.map((opt, optIdx) => `
+        <div class="option-item" id="opt-${qIndex}-${optIdx}" onclick="selectOption(${qIndex}, ${optIdx})">
+          <span class="opt-letter">${letters[optIdx]}</span>
+          <span>${opt.text}</span>
+        </div>
+      `).join("");
+
+      card.innerHTML = `
+        <div class="q-header" style="direction: rtl;">
+          <span class="q-num-badge">سؤال ${qObj.displayNum} من 30</span>
+          <span>${qObj.section} (علامة واحدة)</span>
+        </div>
+        <div class="q-text">${qObj.displayNum}. ${qObj.q}</div>
+        <div class="options-list">${optionsHTML}</div>
+      `;
+      qContainer.appendChild(card);
+    });
+  }
+
+  function selectOption(qIndex, optIdx) {
+    if (!examActive) return;
+    userAnswers[qIndex] = optIdx;
+
+    for (let i = 0; i < 4; i++) {
+      const el = document.getElementById(`opt-${qIndex}-${i}`);
+      if (el) el.classList.toggle("selected", i === optIdx);
+    }
+
+    document.getElementById(`qcard-${qIndex}`).classList.add("answered-card");
+    document.getElementById(`dot-${qIndex}`).classList.add("answered");
+    document.getElementById("answeredCount").textContent = Object.keys(userAnswers).length;
+  }
+
+  function confirmSubmit() {
+    const answered = Object.keys(userAnswers).length;
+    if (answered < 30) {
+      const ok = confirm(`لقد أجبت على ${answered} من أصل 30 جملة فقط. هل أنت متأكد من إرسال الامتحان؟`);
+      if (!ok) return;
+    }
+    finishExam(false);
+  }
+
+  async function saveResultToFirebase(record) {
+    const localList = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+    localList.push(record);
+    localStorage.setItem(LOCAL_KEY, JSON.stringify(localList));
+
+    const statusEl = document.getElementById("syncStatus");
+    try {
+      const res = await fetch(RESULTS_NODE, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(record)
+      });
+      if (!res.ok) throw new Error("Firebase response error");
+      statusEl.textContent = "تم رفع العلامة وإرسالها إلى سجل المعلم بنجاح.";
+      statusEl.style.color = "#16a34a";
+    } catch (err) {
+      statusEl.textContent = "تم حفظ النتيجة محلياً؛ تحقق من قواعد الوصول في Firebase Realtime Database.";
+      statusEl.style.color = "#d97706";
+    }
+  }
+
+  function finishExam(autoSubmitted) {
+    if (!examActive) return;
+    examActive = false;
+
+    let correctCount = 0;
+    examQuestions.forEach((qObj, qIndex) => {
+      const chosen = userAnswers[qIndex];
+      if (chosen !== undefined && qObj.options[chosen].isCorrect) {
+        correctCount++;
+      }
+    });
+
+    const totalMarks = correctCount; // علامة واحدة لكل سؤال (المجموع من 30)
+    const now = new Date().toLocaleString("ar-JO");
+
+    const record = {
+      name: currentStudent.name,
+      section: currentStudent.section,
+      score: totalMarks,
+      cheats: cheatStrikes,
+      autoSubmitted,
+      time: now
+    };
+
+    document.getElementById("examScreen").classList.add("hidden");
+    document.getElementById("resultScreen").classList.remove("hidden");
+    document.getElementById("resStudentInfo").textContent = `الطالب: ${currentStudent.name} | الشعبة: ${currentStudent.section}`;
+    document.getElementById("finalScore").textContent = totalMarks;
+    document.getElementById("resDetails").textContent = `عدد الإجابات الصحيحة: ${correctCount} من 30 جملة`;
+    document.getElementById("syncStatus").textContent = "جاري إرسال العلامة إلى لوحة المعلم...";
+
+    if (autoSubmitted) {
+      const cr = document.getElementById("cheatReport");
+      cr.classList.remove("hidden");
+      cr.textContent = "تم إنهاء وإرسال الامتحان تلقائياً لتجاوز الحد المسموح من محاولات الخروج من الصفحة (3 مخالفات).";
+    }
+
+    saveResultToFirebase(record);
+    buildReview();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function buildReview() {
+    const rev = document.getElementById("reviewContainer");
+    rev.innerHTML = examQuestions.map((qObj, idx) => {
+      const chosen = userAnswers[idx];
+      const correctOpt = qObj.options.find(o => o.isCorrect);
+      const chosenOpt = chosen !== undefined ? qObj.options[chosen] : null;
+      const isRight = chosenOpt && chosenOpt.isCorrect;
+
+      return `
+        <div class="question-card ltr" style="border-left: 5px solid ${isRight ? '#16a34a' : '#dc2626'};">
+          <div style="font-weight: 700; margin-bottom: 6px;">${qObj.displayNum}. ${qObj.q}</div>
+          <div style="color: ${isRight ? '#16a34a' : '#dc2626'}; font-weight: 600;">
+            Your Answer: ${chosenOpt ? chosenOpt.text : 'No Answer'}
+          </div>
+          ${!isRight ? `<div style="color: #0f5c4c; font-weight: 600;">Correct Answer: ${correctOpt.text}</div>` : ''}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function toggleReview() {
+    document.getElementById("reviewContainer").classList.toggle("hidden");
+  }
+
+  function registerCheat(reason) {
+    if (!examActive) return;
+    cheatStrikes++;
+    document.getElementById("cheatCount").textContent = cheatStrikes;
+
+    if (cheatStrikes >= 3) {
+      document.getElementById("cheatModal").style.display = "none";
+      finishExam(true);
+    } else {
+      document.getElementById("cheatModalText").textContent =
+        `${reason}. هذه المخالفة رقم (${cheatStrikes} من 3). عند المخالفة الثالثة سيتم إغلاق الامتحان وإرساله تلقائياً!`;
+      document.getElementById("cheatModal").style.display = "flex";
+    }
+  }
+
+  function closeCheatModal() {
+    document.getElementById("cheatModal").style.display = "none";
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && examActive) {
+      registerCheat("تم رصد خروجك من صفحة الامتحان أو الانتقال لتطبيق/تبويب آخر");
+    }
+  });
+
+  document.addEventListener("contextmenu", e => {
+    if (examActive) e.preventDefault();
+  });
+
+  document.addEventListener("copy", e => {
+    if (examActive) {
+      e.preventDefault();
+      registerCheat("ممنوع نسخ الأسئلة أثناء الامتحان");
+    }
+  });
+
+  function openTeacherLogin() {
+    const pin = prompt("أدخل الرقم السري الخاص بالمعلم:");
+    if (pin === TEACHER_PIN) {
+      document.getElementById("welcomeScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("teacherScreen").classList.remove("hidden");
+      renderTeacherTable();
+    } else if (pin !== null) {
+      alert("الرمز السري غير صحيح!");
+    }
+  }
+
+  function backToStudent() {
+    document.getElementById("teacherScreen").classList.add("hidden");
+    document.getElementById("welcomeScreen").classList.remove("hidden");
+  }
+
+  async function renderTeacherTable() {
+    const tbody = document.getElementById("teacherTableBody");
+    tbody.innerHTML = `<tr><td colspan="6" style="padding: 20px; color: #0f5c4c; font-weight: 700;">جاري تحميل النتائج من قاعدة البيانات...</td></tr>`;
+
+    let records = [];
+    try {
+      const res = await fetch(RESULTS_NODE);
+      const data = await res.json();
+      if (data && typeof data === "object") {
+        records = Object.values(data);
+      }
+      cachedResults = records;
+    } catch (e) {
+      records = cachedResults.length ? cachedResults : JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+    }
+
+    if (!records || records.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="padding: 20px; color: #64748b;">لا توجد نتائج مسجلة بعد.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = records.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td style="font-weight: 700;">${r.name}</td>
+        <td>${r.section}</td>
+        <td style="font-weight: 800; color: #0f5c4c;">${r.score} / 30</td>
+        <td style="color: ${r.cheats > 0 ? '#dc2626' : '#16a34a'}; font-weight: 700;">${r.cheats || 0}</td>
+        <td>${r.time}</td>
+      </tr>
+    `).join("");
+  }
+
+  function copyLink(type) {
+    const baseUrl = window.location.origin + window.location.pathname;
+    const url = type === "teacher" ? `${baseUrl}?teacher=1` : baseUrl;
+    navigator.clipboard.writeText(url).then(() => {
+      document.getElementById("copyMsg").textContent =
+        type === "teacher" ? `تم نسخ رابط المعلم: ${url}` : `تم نسخ رابط الطلاب: ${url}`;
+    });
+  }
+
+  function exportCSV() {
+    const records = cachedResults.length ? cachedResults : JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+    if (!records.length) return alert("لا توجد بيانات لتصديرها.");
+    let csv = "\uFEFFالرقم,اسم الطالب,الشعبة,العلامة من 30,مخالفات الغش,وقت التسليم\n";
+    records.forEach((r, i) => {
+      csv += `${i + 1},"${r.name}","${r.section}",${r.score},${r.cheats || 0},"${r.time}"\n`;
+    });
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "نتائج_امتحان_اللغة_الانجليزية_الوظيفي.csv";
+    a.click();
+  }
+
+  async function clearAllResults() {
+    if (!confirm("هل أنت متأكد من حذف جميع نتائج الطلاب المسجلة؟")) return;
+    try {
+      await fetch(RESULTS_NODE, { method: "DELETE" });
+    } catch (e) {}
+    localStorage.removeItem(LOCAL_KEY);
+    cachedResults = [];
+    renderTeacherTable();
+  }
+</script>
+</body>
+</html>
